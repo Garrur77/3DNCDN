@@ -14,15 +14,15 @@ function Model() {
     <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
       <group
         ref={modelRef}
-        scale={[2, 2, 2]}
+        scale={[1.5, 1.5, 1.5]}
         onPointerOver={() => {
           if (modelRef.current) {
-            modelRef.current.scale.set(2.2, 2.2, 2.2)
+            modelRef.current.scale.set(1.55, 1.55, 1.55)
           }
         }}
         onPointerOut={() => {
           if (modelRef.current) {
-            modelRef.current.scale.set(2, 2, 2)
+            modelRef.current.scale.set(1.5, 1.5, 1.5)
           }
         }}
       >
@@ -34,7 +34,9 @@ function Model() {
 
 function Scene() {
   return (
-    <Canvas camera={{ position: [0, 0, 5], fov: 50 }} className="w-full h-full">
+    <Canvas camera={{ position: [0, 0, 6.5], fov: 50 }} className="w-full h-full">
+      {/* White background for the 3D canvas */}
+      <color attach="background" args={["#ffffff"]} />
       <Suspense fallback={null}>
         {/* HDRI Environment Map - Replace /public/metallic.exr with actual file */}
         <Environment files="/metallic.exr" />
@@ -59,7 +61,7 @@ function Scene() {
 
 export function Hero() {
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <section className="relative h-screen w-full overflow-hidden bg-white">
       {/* 3D Scene */}
       <div className="absolute inset-0">
         <Scene />
@@ -72,7 +74,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
-            className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
+            className="text-5xl md:text-7xl font-bold text-slate-900 mb-6 leading-tight"
           >
             Experience the
             <span className="block bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
@@ -99,7 +101,7 @@ export function Hero() {
             <button className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-300 shadow-lg hover:shadow-xl">
               Get Started
             </button>
-            <button className="px-8 py-4 border-2 border-white text-white hover:bg-white hover:text-slate-900 font-semibold rounded-lg transition-all duration-300">
+            <button className="px-8 py-4 border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-semibold rounded-lg transition-all duration-300">
               Learn More
             </button>
           </motion.div>
@@ -111,15 +113,15 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-slate-900"
       >
         <div className="flex flex-col items-center">
           <span className="text-sm mb-2">Scroll to explore</span>
-          <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
+          <div className="w-6 h-10 border-2 border-slate-900 rounded-full flex justify-center">
             <motion.div
               animate={{ y: [0, 12, 0] }}
               transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-              className="w-1 h-3 bg-white rounded-full mt-2"
+              className="w-1 h-3 bg-slate-900 rounded-full mt-2"
             />
           </div>
         </div>
